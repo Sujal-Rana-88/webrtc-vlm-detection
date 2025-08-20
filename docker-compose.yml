@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  web:
+    build: ./web
+    ports:
+      - "3000:3000"
+    environment:
+      - MODE=${MODE:-wasm}
+    depends_on: []
+  server:
+    build: ./server
+    ports:
+      - "8000:8000"
+    environment: []

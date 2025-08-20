@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebRTC Multi-Object Detection (Host)</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="/js/host.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Phone → Browser Detection</h1>
+      <span class="badge" id="modeBadge">mode: …</span>
+    </div>
+    <div>
+      <label>Mode:</label>
+      <select id="modeSelect">
+        <option value="wasm">wasm</option>
+        <option value="server">server</option>
+      </select>
+      <button id="copyUrlBtn">Copy Join URL</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="left">
+      <div id="qr"></div>
+      <div class="url" id="joinUrl"></div>
+      <div class="stats">
+        <div>Frames: <span id="frames">0</span></div>
+        <div>Median E2E (ms): <span id="median">-</span></div>
+        <div>P95 E2E (ms): <span id="p95">-</span></div>
+        <div>FPS: <span id="fps">-</span></div>
+        <div>Uplink kbps: <span id="uplink">-</span></div>
+        <div>Downlink kbps: <span id="downlink">-</span></div>
+        <div>Server med/p95 (ms): <span id="svrmed">-</span>/<span id="svrp95">-</span></div>
+        <div>Net med/p95 (ms): <span id="netmed">-</span>/<span id="netp95">-</span></div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="video-wrap">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="overlay"></canvas>
+      </div>
+
+      <div class="controls">
+        <label>Input W</label><input id="inW" type="number" min="160" max="640" step="10" value="320"/>
+        <label>Input H</label><input id="inH" type="number" min="120" max="480" step="10" value="240"/>
+        <label>Target FPS</label><input id="fpsTarget" type="number" min="5" max="30" step="1" value="12"/>
+      </div>
+    </section>
+  </main>
+
+
+</body>
+</html>
